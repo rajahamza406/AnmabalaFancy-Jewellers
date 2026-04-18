@@ -1,0 +1,1719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#D4AF37">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>AFJ - Ambala Fancy Jewelers | Premium Gold Jewelry</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --gold-primary: #D4AF37;
+            --gold-dark: #B8860B;
+            --gold-light: #FFD700;
+            --gold-pale: #F4E4BC;
+            --black: #0a0a0a;
+            --black-light: #1a1a1a;
+            --white: #ffffff;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--black);
+            color: var(--white);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--black);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold-primary);
+            border-radius: 4px;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0a0a0a 100%);
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212,175,55,0.03) 0%, transparent 70%);
+            animation: rotate 30s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 15px 5%;
+            background: rgba(10, 10, 10, 0.98);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 2px solid var(--gold-primary);
+            transition: all 0.3s ease;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* AFJ Logo Design */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-mark {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: var(--black);
+            border: 2px solid var(--gold-light);
+            box-shadow: 0 0 20px rgba(212,175,55,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-mark::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-afj {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--gold-primary);
+            line-height: 1;
+            letter-spacing: 2px;
+        }
+
+        .logo-full {
+            font-size: 0.65rem;
+            color: var(--gold-pale);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 5px;
+            z-index: 1001;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 2px;
+            background: var(--gold-primary);
+            transition: all 0.3s ease;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            position: relative;
+            transition: color 0.3s ease;
+            font-weight: 500;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold-primary);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--gold-primary);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .header-contact {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 5px;
+        }
+
+        .contact-pill {
+            background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+            color: var(--black);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            animation: pulse 2s infinite;
+            white-space: nowrap;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(212,175,55,0.7); }
+            50% { box-shadow: 0 0 0 8px rgba(212,175,55,0); }
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 40px 5%;
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        .afj-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(212,175,55,0.1);
+            border: 1px solid var(--gold-primary);
+            padding: 10px 25px;
+            border-radius: 50px;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .afj-badge .diamond {
+            color: var(--gold-primary);
+            font-size: 1.2rem;
+        }
+
+        .afj-badge span {
+            color: var(--gold-pale);
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold-primary), var(--gold-dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 1s ease-out 0.2s backwards;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--gold-primary);
+            margin-bottom: 30px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            animation: fadeInUp 1s ease-out 0.4s backwards;
+        }
+
+        .owners {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out 0.6s backwards;
+        }
+
+        .owner {
+            text-align: center;
+            padding: 20px;
+            background: rgba(212,175,55,0.05);
+            border: 1px solid rgba(212,175,55,0.2);
+            border-radius: 15px;
+            min-width: 200px;
+        }
+
+        .owner-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--gold-primary);
+            margin-bottom: 5px;
+        }
+
+        .owner-role {
+            color: var(--gold-pale);
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+        }
+
+        .owner-contact {
+            color: var(--white);
+            font-weight: 600;
+            font-size: 1.1rem;
+            direction: ltr;
+        }
+
+        .hero-address {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(212,175,55,0.08);
+            border-radius: 15px;
+            border: 1px solid rgba(212,175,55,0.3);
+            animation: fadeInUp 1s ease-out 0.8s backwards;
+        }
+
+        .hero-address .label {
+            color: var(--gold-primary);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 8px;
+        }
+
+        .hero-address .address-text {
+            font-size: 1.1rem;
+            color: var(--white);
+            line-height: 1.6;
+        }
+
+        .hero-address .highlight {
+            color: var(--gold-light);
+            font-weight: 700;
+        }
+
+        .cta-button {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 15px 40px;
+            background: transparent;
+            border: 2px solid var(--gold-primary);
+            color: var(--gold-primary);
+            text-decoration: none;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border-radius: 50px;
+            animation: fadeInUp 1s ease-out 1s backwards;
+            font-weight: 600;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212,175,55,0.4), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            background: var(--gold-primary);
+            color: var(--black);
+            box-shadow: 0 0 30px rgba(212,175,55,0.5);
+            transform: translateY(-2px);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .floating-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .shape {
+            position: absolute;
+            border: 2px solid rgba(212,175,55,0.1);
+            border-radius: 50%;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .shape:nth-child(1) {
+            width: 400px;
+            height: 400px;
+            top: -100px;
+            right: -100px;
+            animation-delay: 0s;
+        }
+
+        .shape:nth-child(2) {
+            width: 300px;
+            height: 300px;
+            bottom: -50px;
+            left: -50px;
+            animation-delay: 5s;
+        }
+
+        .shape:nth-child(3) {
+            width: 200px;
+            height: 200px;
+            top: 50%;
+            left: 50%;
+            animation-delay: 10s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -30px) rotate(120deg); }
+            66% { transform: translate(-20px, 20px) rotate(240deg); }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 80px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--gold-primary);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+            margin: 15px auto;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--gold-pale);
+            margin-top: -30px;
+            margin-bottom: 50px;
+            font-size: 1rem;
+        }
+
+        /* Gallery Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+            border: 1px solid rgba(212,175,55,0.2);
+            aspect-ratio: 1;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold-primary);
+            box-shadow: 0 20px 40px rgba(212,175,55,0.2);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.95), transparent);
+            padding: 30px 20px 20px;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-overlay h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold-primary);
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+
+        .gallery-overlay p {
+            color: var(--white);
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+        }
+
+        .price-tag {
+            display: inline-block;
+            padding: 5px 15px;
+            background: var(--gold-primary);
+            color: var(--black);
+            font-weight: 700;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* Services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, #1a1a1a, #0a0a0a);
+            padding: 35px 25px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(212,175,55,0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212,175,55,0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .service-card:hover::before {
+            left: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold-primary);
+            box-shadow: 0 10px 30px rgba(212,175,55,0.1);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .service-card h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold-primary);
+            margin-bottom: 12px;
+            font-size: 1.2rem;
+        }
+
+        .service-card p {
+            color: #aaa;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: #ccc;
+        }
+
+        .about-text p {
+            margin-bottom: 18px;
+        }
+
+        .highlight {
+            color: var(--gold-primary);
+            font-weight: 700;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 3px solid var(--gold-primary);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: linear-gradient(135deg, #1a1a1a, #0a0a0a);
+            border-radius: 20px;
+            padding: 50px 30px;
+            border: 2px solid var(--gold-primary);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .contact-card {
+            text-align: center;
+            padding: 25px;
+            background: rgba(212,175,55,0.05);
+            border-radius: 15px;
+            border: 1px solid rgba(212,175,55,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .contact-card:hover {
+            background: rgba(212,175,55,0.1);
+            transform: scale(1.05);
+        }
+
+        .contact-icon {
+            font-size: 2rem;
+            margin-bottom: 12px;
+            color: var(--gold-primary);
+        }
+
+        .contact-card h3 {
+            color: var(--gold-primary);
+            margin-bottom: 8px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+        }
+
+        .contact-card p {
+            color: var(--white);
+            font-size: 1rem;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        .contact-card small {
+            color: var(--gold-pale);
+            font-size: 0.8rem;
+            display: block;
+            margin-top: 5px;
+        }
+
+        .owners-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .owner-card {
+            background: rgba(212,175,55,0.05);
+            border: 2px solid var(--gold-primary);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .owner-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(212,175,55,0.15);
+        }
+
+        .owner-card .avatar {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            border: 3px solid var(--gold-light);
+        }
+
+        .owner-card h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold-primary);
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .owner-card .role {
+            color: var(--gold-pale);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .owner-card .phone {
+            font-size: 1.2rem;
+            color: var(--white);
+            font-weight: 700;
+            direction: ltr;
+        }
+
+        .owner-card .whatsapp {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 10px;
+            padding: 8px 20px;
+            background: #25D366;
+            color: white;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: transform 0.3s ease;
+        }
+
+        .owner-card .whatsapp:hover {
+            transform: scale(1.05);
+        }
+
+        .tagline {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(212,175,55,0.3);
+        }
+
+        .tagline h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--gold-primary);
+            margin-bottom: 10px;
+        }
+
+        .tagline p {
+            color: #aaa;
+            font-style: italic;
+            font-size: 1.1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #050505;
+            padding: 50px 5% 30px;
+            text-align: center;
+            border-top: 2px solid var(--gold-primary);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .footer-logo-mark {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            color: var(--black);
+            font-size: 1.1rem;
+        }
+
+        .footer-logo-text {
+            text-align: left;
+        }
+
+        .footer-logo-text .afj {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold-primary);
+            font-size: 1.5rem;
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        .footer-logo-text .full {
+            color: var(--gold-pale);
+            font-size: 0.6rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .footer-address {
+            color: var(--gold-pale);
+            margin-bottom: 20px;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .footer-phones {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .footer-phone {
+            color: var(--gold-primary);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            direction: ltr;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-phone:hover {
+            color: var(--gold-light);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold-primary);
+        }
+
+        .copyright {
+            color: #666;
+            font-size: 0.85rem;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(212,175,55,0.2);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            max-width: 600px;
+            width: 100%;
+            background: #1a1a1a;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 2px solid var(--gold-primary);
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.8rem;
+            color: var(--gold-primary);
+            cursor: pointer;
+            z-index: 10;
+            background: rgba(0,0,0,0.8);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--gold-primary);
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: var(--gold-primary);
+            color: var(--black);
+        }
+
+        .modal-img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+        }
+
+        .modal-info {
+            padding: 25px;
+        }
+
+        .modal-info h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold-primary);
+            font-size: 1.8rem;
+            margin-bottom: 12px;
+        }
+
+        .modal-info p {
+            color: #ccc;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .modal-price {
+            color: var(--gold-primary);
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            flex: 1;
+            min-width: 140px;
+            padding: 12px 25px;
+            background: var(--gold-primary);
+            color: var(--black);
+            border: none;
+            border-radius: 25px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(212,175,55,0.4);
+        }
+
+        .btn-secondary {
+            flex: 1;
+            min-width: 140px;
+            padding: 12px 25px;
+            background: transparent;
+            color: var(--gold-primary);
+            border: 2px solid var(--gold-primary);
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-secondary:hover {
+            background: var(--gold-primary);
+            color: var(--black);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+
+            nav {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                max-width: 300px;
+                height: 100vh;
+                background: rgba(10, 10, 10, 0.98);
+                backdrop-filter: blur(10px);
+                transition: right 0.3s ease;
+                z-index: 999;
+                border-left: 2px solid var(--gold-primary);
+                padding-top: 80px;
+            }
+
+            nav.active {
+                right: 0;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 25px;
+                padding: 20px;
+            }
+
+            nav a {
+                font-size: 1.1rem;
+            }
+
+            .header-contact {
+                display: none;
+            }
+
+            .hero {
+                margin-top: 70px;
+                min-height: auto;
+                padding: 60px 5%;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 0.9rem;
+                letter-spacing: 2px;
+            }
+
+            .owners {
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+            }
+
+            .owner {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image {
+                order: -1;
+            }
+
+            .owners-section {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 15px;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-phones {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .modal-content {
+                margin: 10px;
+            }
+
+            .modal-img {
+                height: 250px;
+            }
+
+            .modal-buttons {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo-afj {
+                font-size: 1.4rem;
+            }
+
+            .logo-full {
+                font-size: 0.55rem;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Scroll Animation */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Loading Animation */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--black);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s ease;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loader-content {
+            text-align: center;
+        }
+
+        .loader-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-weight: 900;
+            color: var(--gold-primary);
+            animation: pulse 1.5s infinite;
+        }
+
+        .loader-text {
+            color: var(--gold-pale);
+            margin-top: 10px;
+            letter-spacing: 3px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loader" id="loader">
+        <div class="loader-content">
+            <div class="loader-logo">AFJ</div>
+            <div class="loader-text">AMBALA FANCY JEWELERS</div>
+        </div>
+    </div>
+
+    <div class="bg-animation"></div>
+    
+    <header>
+        <div class="header-content">
+            <a href="#" class="logo">
+                <div class="logo-mark">AFJ</div>
+                <div class="logo-text">
+                    <div class="logo-afj">AFJ</div>
+                    <div class="logo-full">Ambala Fancy Jewelers</div>
+                </div>
+            </a>
+            
+            <div class="menu-toggle" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#home" onclick="closeMenu()">Home</a></li>
+                    <li><a href="#collection" onclick="closeMenu()">Collection</a></li>
+                    <li><a href="#services" onclick="closeMenu()">Services</a></li>
+                    <li><a href="#about" onclick="closeMenu()">About</a></li>
+                    <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-contact">
+                <div class="contact-pill">
+                    📞 0303-5611175
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="floating-shapes">
+            <div class="shape"></div>
+            <div class="shape"></div>
+            <div class="shape"></div>
+        </div>
+        <div class="hero-content">
+            <div class="afj-badge">
+                <span class="diamond">💎</span>
+                <span>Premium Quality Gold</span>
+            </div>
+            
+            <h1>Ambala Fancy Jewelers</h1>
+            <div class="hero-subtitle">Traditional • Trusted • Timeless</div>
+            
+            <div class="owners">
+                <div class="owner">
+                    <div class="owner-name">Raja Hamza</div>
+                    <div class="owner-role">Founder & Proprietor</div>
+                    <div class="owner-contact">📱 0303-5611175</div>
+                </div>
+                <div class="owner">
+                    <div class="owner-name">Raja Ehsan</div>
+                    <div class="owner-role">Co-Owner</div>
+                    <div class="owner-contact">📱 0301-6941514</div>
+                </div>
+            </div>
+
+            <div class="hero-address">
+                <div class="label">📍 Our Location</div>
+                <div class="address-text">
+                    <span class="highlight">New Sarafa Bazar, Bhalwal</span><br>
+                    First Shop on the Left Side<br>
+                    <span style="color: var(--gold-primary); font-size: 0.9rem; margin-top: 5px; display: block;"> landmark: Clock Tower ke bilkul saamne</span>
+                </div>
+            </div>
+
+            <a href="#collection" class="cta-button">Explore Collection</a>
+        </div>
+    </section>
+
+    <section id="collection">
+        <h2 class="section-title scroll-reveal">Our Exclusive Collection</h2>
+        <p class="section-subtitle scroll-reveal">22K & 24K Pure Gold Jewelry with Certified Purity</p>
+        
+        <div class="gallery-grid">
+            <div class="gallery-item scroll-reveal" onclick="openModal('Bridal Necklace Set', 'Traditional 22K Gold Necklace with matching earrings. Intricate filigree work with ruby and emerald accents. Perfect for wedding occasions.', 'https://kimi-web-img.moonshot.cn/img/i.etsystatic.com/7269e131d7ce0c4769f7774c4c35a340f8552c40.jpg', 'Rs. 450,000')">
+                <img src="https://kimi-web-img.moonshot.cn/img/i.etsystatic.com/7269e131d7ce0c4769f7774c4c35a340f8552c40.jpg" alt="Gold Necklace Set" loading="lazy">
+                <div class="gallery-overlay">
+                    <h3>Bridal Necklace Set</h3>
+                    <p>22K Traditional Gold with Ruby Work</p>
+                    <span class="price-tag">Rs. 450,000</span>
+                </div>
+            </div>
+            
+            <div class="gallery-item scroll-reveal" onclick="openModal('Designer Gold Rings', 'Collection of exquisite 22K gold rings with diamond and gemstone settings. Perfect for engagements, weddings, and daily wear.', 'https://kimi-web-img.moonshot.cn/img/www.localeclectic.com/a3cbbff009cbae6ce8515ec145e51a33944ea564.jpg', 'Rs. 85,000 - 150,000')">
+                <img src="https://kimi-web-img.moonshot.cn/img/www.localeclectic.com/a3cbbff009cbae6ce8515ec145e51a33944ea564.jpg" alt="Gold Rings Collection" loading="lazy">
+                <div class="gallery-overlay">
+                    <h3>Designer Rings</h3>
+                    <p>22K Gold with Diamond Accents</p>
+                    <span class="price-tag">Rs. 85,000+</span>
+                </div>
+            </div>
+
+            <div class="gallery-item scroll-reveal" onclick="openModal('Traditional Bangles Set', 'Handcrafted 22K gold bangles set with intricate designs. 6-piece bridal chura set available in various sizes and patterns.', 'https://kimi-web-img.moonshot.cn/img/www.bhindi.com/67382c52ac068202b2cf69efcdd8dcce6e18fe21.webp', 'Rs. 320,000')">
+                <img src="https://kimi-web-img.moonshot.cn/img/www.bhindi.com/67382c52ac068202b2cf69efcdd8dcce6e18fe21.webp" alt="Gold Bangles" loading="lazy">
+                <div class="gallery-overlay">
+                    <h3>Bridal Bangles Set</h3>
+                    <p>6 Piece Traditional Chura</p>
+                    <span class="price-tag">Rs. 320,000</span>
+                </div>
+            </div>
+
+            <div class="gallery-item scroll-reveal" onclick="openModal('Antique Gold Ring', 'Imperial 22KT handmade floral medallion ring. Certified purity with traditional craftsmanship and antique finish.', 'https://kimi-web-img.moonshot.cn/img/i.etsystatic.com/3990cae05909d6a965f6b1e22aaec1a3a0169ea3.jpg', 'Rs. 95,000')">
+                <img src="https://kimi-web-img.moonshot.cn/img/i.etsystatic.com/3990cae05909d6a965f6b1e22aaec1a3a0169ea3.jpg" alt="Antique Gold Ring" loading="lazy">
+                <div class="gallery-overlay">
+                    <h3>Antique Ring</h3>
+                    <p>Handmade Floral Medallion Design</p>
+                    <span class="price-tag">Rs. 95,000</span>
+                </div>
+            </div>
+
+            <div class="gallery-item scroll-reveal" onclick="openModal('Temple Jewelry Set', 'Traditional South Indian style temple jewelry with pearl drops and deity motifs. Perfect for classical dance and wedding functions.', 'https://kimi-web-img.moonshot.cn/img/i.ebayimg.com/133fc3579789c6e2887d2b746e03ee2ecfb96660.jpg', 'Rs. 680,000')">
+                <img src="https://kimi-web-img.moonshot.cn/img/i.ebayimg.com/133fc3579789c6e2887d2b746e03ee2ecfb96660.jpg" alt="Temple Jewelry" loading="lazy">
+                <div class="gallery-overlay">
+                    <h3>Temple Jewelry Set</h3>
+                    <p>Traditional Pearl & Gold Work</p>
+                    <span class="price-tag">Rs. 680,000</span>
+                </div>
+            </div>
+
+            <div class="gallery-item scroll-reveal" onclick="openModal('Gold Bracelets Pair', 'High finish 22K gold bangle bracelets with floral etching. Wedding collection for women with secure lock system.', 'https://kimi-web-img.moonshot.cn/img/i.ebayimg.com/6360fc63cefcde32513df6ad03bedbebeb76ca34.png', 'Rs. 280,000')">
+                <img src="https://kimi-web-img.moonshot.cn/img/i.ebayimg.com/6360fc63cefcde32513df6ad03bedbebeb76ca34.png" alt="Gold Bracelets" loading="lazy">
+                <div class="gallery-overlay">
+                    <h3>Gold Bracelets</h3>
+                    <p>Floral Etched Wedding Collection</p>
+                    <span class="price-tag">Rs. 280,000</span>
+                </div>
+            </div>
+
+            <div class="gallery-item scroll-reveal" onclick="openModal('Emerald Necklace Set', 'Gold-plated traditional necklace set with green emerald stones and matching earrings. Elegant wedding wear.', 'https://kimi-web-img.moonshot.cn/img/indiandesigns.com/acf0b9d31c305d67227006417bbebf38ca6b086d.jpg', 'Rs. 195,000')">
+                <img src="https://kimi-web-img.moonshot.cn/img/indiandesigns.com/acf0b9d31c305d67227006417bbebf38ca6b086d.jpg" alt="Emerald Set" loading="lazy">
+                <div class="gallery-overlay">
+                    <h3>Emerald Necklace Set</h3>
+                    <p>Traditional Green Stone Work</p>
+                    <span class="price-tag">Rs. 195,000</span>
+                </div>
+            </div>
+
+            <div class="gallery-item scroll-reveal" onclick="openModal('Dubai Design Bangles', '24K Dubai design gold bangles with mesh work. Lightweight and elegant for daily wear with box clasp.', 'https://kimi-web-img.moonshot.cn/img/lh3.googleusercontent.com/0a1992f5af61a820292fd8dd4d8a4e12874b07af', 'Rs. 245,000')">
+                <img src="https://kimi-web-img.moonshot.cn/img/lh3.googleusercontent.com/0a1992f5af61a820292fd8dd4d8a4e12874b07af" alt="Dubai Bangles" loading="lazy">
+                <div class="gallery-overlay">
+                    <h3>Dubai Style Bangles</h3>
+                    <p>24K Mesh Design Lightweight</p>
+                    <span class="price-tag">Rs. 245,000</span>
+                </div>
+            </div>
+
+            <div class="gallery-item scroll-reveal" onclick="openModal('Classic Bridal Set', '22K yellow gold traditional necklace set with antique finish. Perfect for bridal trousseau and special occasions.', 'https://kimi-web-img.moonshot.cn/img/i.etsystatic.com/f252e28615ee64eeebea810ccbf0e0e93a2e871b.jpg', 'Rs. 520,000')">
+                <img src="https://kimi-web-img.moonshot.cn/img/i.etsystatic.com/f252e28615ee64eeebea810ccbf0e0e93a2e871b.jpg" alt="Classic Set" loading="lazy">
+                <div class="gallery-overlay">
+                    <h3>Classic Bridal Set</h3>
+                    <p>Antique Finish 22K Gold</p>
+                    <span class="price-tag">Rs. 520,000</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services">
+        <h2 class="section-title scroll-reveal">Our Services</h2>
+        <p class="section-subtitle scroll-reveal">Complete Jewelry Solutions Under One Roof</p>
+        
+        <div class="services-grid">
+            <div class="service-card scroll-reveal">
+                <div class="service-icon">💍</div>
+                <h3>Custom Design</h3>
+                <p>Get your dream jewelry designed exclusively by our master craftsmen. From sketch to finished product.</p>
+            </div>
+            <div class="service-card scroll-reveal">
+                <div class="service-icon">🔨</div>
+                <h3>Repair & Resize</h3>
+                <p>Expert repair services for all types of jewelry. Ring resizing, chain repair, and stone replacement.</p>
+            </div>
+            <div class="service-card scroll-reveal">
+                <div class="service-icon">✨</div>
+                <h3>Polishing</h3>
+                <p>Professional cleaning and polishing to restore the original shine of your precious gold jewelry.</p>
+            </div>
+            <div class="service-card scroll-reveal">
+                <div class="service-icon">💎</div>
+                <h3>Certification</h3>
+                <p>All jewelry comes with purity certification. We guarantee 100% genuine gold and gemstones.</p>
+            </div>
+            <div class="service-card scroll-reveal">
+                <div class="service-icon">🔄</div>
+                <h3>Exchange Policy</h3>
+                <p>Easy exchange and buyback options available. Upgrade your jewelry anytime with minimal deduction.</p>
+            </div>
+            <div class="service-card scroll-reveal">
+                <div class="service-icon">🚚</div>
+                <h3>Home Delivery</h3>
+                <p>Secure insured delivery to your doorstep. Cash on delivery available for local orders.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title scroll-reveal">About Us</h2>
+        <p class="section-subtitle scroll-reveal">Serving Bhalwal with Trust & Quality</p>
+        
+        <div class="about-content">
+            <div class="about-text scroll-reveal">
+                <p>Welcome to <span class="highlight">AFJ - Ambala Fancy Jewelers</span>, your trusted destination for exquisite gold jewelry in Bhalwal. Located at <span class="highlight">New Sarafa Bazar, First Shop on the Left</span>, we have been serving our customers with integrity and craftsmanship.</p>
+                
+                <p>Under the expert guidance of <span class="highlight">Raja Hamza</span> and <span class="highlight">Raja Ehsan</span>, we have built a reputation for providing the finest quality 22K and 24K gold jewelry. Our collection ranges from traditional bridal sets to contemporary daily wear designs.</p>
+                
+                <p>We specialize in:</p>
+                <p>• <span class="highlight">Bridal Jewelry:</span> Complete sets for your special day<br>
+                • <span class="highlight">Custom Orders:</span> Design your unique pieces<br>
+                • <span class="highlight">Investment Gold:</span> Coins and bars at market rates<br>
+                • <span class="highlight">Repair Services:</span> Restore your heirlooms</p>
+                
+                <p>Our commitment to purity and customer satisfaction has made us one of the most trusted names in the jewelry business. Every piece is tested and certified for authenticity.</p>
+            </div>
+            <div class="about-image scroll-reveal">
+                <img src="https://kimi-web-img.moonshot.cn/img/jewelryshowcasedepot.com/652a967c762897ecb61266988f93e243c6caa053.webp" alt="AFJ Jewelry Shop Interior" loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title scroll-reveal">Contact Us</h2>
+        <p class="section-subtitle scroll-reveal">Visit Our Shop or Call Us Anytime</p>
+        
+        <div class="contact-section scroll-reveal">
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">📍</div>
+                    <h3>Shop Address</h3>
+                    <p>New Sarafa Bazar, Bhalwal</p>
+                    <small>First Shop on Left Side</small>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">🕐</div>
+                    <h3>Timings</h3>
+                    <p>10:00 AM - 9:00 PM</p>
+                    <small>Friday Special Hours</small>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">📧</div>
+                    <h3>Email</h3>
+                    <p>afj.bhalwal@gmail.com</p>
+                    <small>24/7 Online Support</small>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">🌟</div>
+                    <h3>Certified</h3>
+                    <p>100% Pure Gold</p>
+                    <small>Lab Tested & Verified</small>
+                </div>
+            </div>
+
+            <div class="owners-section">
+                <div class="owner-card">
+                    <div class="avatar">👑</div>
+                    <h3>Raja Hamza</h3>
+                    <div class="role">Founder & Proprietor</div>
+                    <div class="phone">0303-5611175</div>
+                    <a href="https://wa.me/923035611175" class="whatsapp" target="_blank">
+                        <span>💬</span> WhatsApp
+                    </a>
+                </div>
+                <div class="owner-card">
+                    <div class="avatar">💎</div>
+                    <h3>Raja Ehsan</h3>
+                    <div class="role">Co-Owner</div>
+                    <div class="phone">0301-6941514</div>
+                    <a href="https://wa.me/923016941514" class="whatsapp" target="_blank">
+                        <span>💬</span> WhatsApp
+                    </a>
+                </div>
+            </div>
+            
+            <div class="tagline">
+                <h2>AFJ Ambala Fancy Jewelers</h2>
+                <p>"Your Trust, Our Treasure"</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <div class="footer-logo-mark">AFJ</div>
+                <div class="footer-logo-text">
+                    <div class="afj">AFJ</div>
+                    <div class="full">Ambala Fancy Jewelers</div>
+                </div>
+            </div>
+            
+            <div class="footer-address">
+                📍 New Sarafa Bazar, Bhalwal<br>
+                First Shop on the Left Side
+            </div>
+
+            <div class="footer-phones">
+                <a href="tel:03035611175" class="footer-phone">
+                    📞 0303-5611175
+                </a>
+                <a href="tel:03016941514" class="footer-phone">
+                    📞 0301-6941514
+                </a>
+            </div>
+
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#collection">Collection</a>
+                <a href="#services">Services</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </div>
+
+            <div class="copyright">
+                © 2024 AFJ Ambala Fancy Jewelers. All Rights Reserved.<br>
+                <small>Owned by Raja Hamza & Raja Ehsan • Bhalwal</small>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Product Modal -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <img src="" alt="" class="modal-img" id="modalImg">
+            <div class="modal-info">
+                <h2 id="modalTitle"></h2>
+                <p id="modalDesc"></p>
+                <div class="modal-price" id="modalPrice"></div>
+                <div class="modal-buttons">
+                    <a href="#" class="btn-primary" onclick="orderViaWhatsApp()">
+                        <span>💬</span> Order on WhatsApp
+                    </a>
+                    <a href="tel:03035611175" class="btn-secondary">
+                        <span>📞</span> Call Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Hide loader after page load
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+            }, 1500);
+        });
+
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            document.getElementById('mainNav').classList.toggle('active');
+        }
+
+        function closeMenu() {
+            document.getElementById('mainNav').classList.remove('active');
+        }
+
+        // Scroll Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-reveal').forEach((el) => observer.observe(el));
+
+        // Modal Functions
+        let currentProduct = '';
+
+        function openModal(title, desc, img, price) {
+            currentProduct = title;
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalDesc').textContent = desc;
+            document.getElementById('modalImg').src = img;
+            document.getElementById('modalPrice').textContent = price;
+            document.getElementById('productModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('productModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function orderViaWhatsApp() {
+            const message = `Assalamualaikum, I am interested in buying: ${currentProduct} from AFJ Ambala Fancy Jewelers. Please share more details.`;
+            const whatsappUrl = `https://wa.me/923035611175?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // Close modal on outside click
+        document.getElementById('productModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('productModal')) {
+                closeModal();
+            }
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.padding = '10px 5%';
+                header.style.background = 'rgba(10, 10, 10, 0.98)';
+            } else {
+                header.style.padding = '15px 5%';
+                header.style.background = 'rgba(10, 10, 10, 0.98)';
+            }
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Parallax effect for hero shapes
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const shapes = document.querySelectorAll('.shape');
+            shapes.forEach((shape, index) => {
+                const speed = 0.5 + (index * 0.2);
+                shape.style.transform = `translateY(${scrolled * speed}px) rotate(${scrolled * 0.1}deg)`;
+            });
+        });
+
+        // Close menu on resize if open
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768) {
+                closeMenu();
+            }
+        });
+    </script>
+</body>
+</html>
